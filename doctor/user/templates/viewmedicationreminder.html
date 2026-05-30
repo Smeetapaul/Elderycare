@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Medication Reminders</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include 'user_menu.html' %}
+<div class="card card-wide">
+    <h2>Medication Reminders</h2>
+    <div style="overflow-x:auto;">
+        <table >
+    <tr>
+        <td> medication </td>
+       <td> elder</td>
+       <td> reminder_time </td>
+       <td> reminder_date </td>
+        <td> taken_status</td>
+        <td> noted_by </td>
+    </tr>
+    {% for i in userdict %}
+    <tr>
+      <td> {{ i.medication }}</td>
+      <td> {{ i.elder }} </td>
+      <td> {{i.reminder_time }} </td>
+      <td> {{i.reminder_date }}</td>
+       <td> {{i.taken_status }}</td>
+        <td> {{ i.noted_by }}</td>
+        <td><a href="{% url 'delmedicationreminder' i.id %}" >Delete </a></td>
+    </tr>
+    {% endfor %}
+  </table>
+    </div>
+</div>
+</body>
+</html>

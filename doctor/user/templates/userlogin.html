@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - User Login</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include 'guest_menu.html' %}
+
+<div class="card">
+    <h2>User Login</h2>
+    <form method="post" >
+        {% csrf_token %}
+<div class="input-box"><label>Username</label><input type="text" name="t1" required></div>
+<div class="input-box"><label>Password</label><input type="password" name="t2" required></div>
+
+        <button type="submit">Submit Details</button>
+        
+        <div style="margin-top: 25px; display: flex; flex-direction: column; gap: 15px; align-items: center;">
+            <a href="{% url 'forgotpassword' %}" style="color: #ff7eb3; text-decoration: none; font-size: 13px; font-weight: 500; transition: 0.3s; opacity: 0.8;" onmouseover="this.style.opacity='1'; this.style.textDecoration='underline'" onmouseout="this.style.opacity='0.8'; this.style.textDecoration='none'">Forgot your password?</a>
+        </div>
+    </form>
+</div>
+{% if msg %}
+<script>alert("{{ msg }}");</script>
+{% endif %}
+</body>
+</html>

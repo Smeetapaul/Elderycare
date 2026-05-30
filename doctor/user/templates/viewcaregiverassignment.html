@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Caregiver Assignments</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% if request.session.type == 'caretaker' %} {% include 'caretaker_menu.html' %}
+    {% elif request.session.type == 'user' %} {% include 'user_menu.html' %}
+    {% endif %}
+<div class="card card-wide">
+    <h2>Caregiver Assignments</h2>
+    <div style="overflow-x:auto;">
+        <table >
+    <tr>
+        <td> elder </td>
+       <td> caregiver</td>
+       <td> assigned_date </td>
+       <td> shift_timing </td>
+        <td> responsibilities</td>
+        <td> status </td>
+    </tr>
+    {% for i in userdict %}
+    <tr>
+      <td> {{ i.elder }}</td>
+      <td> {{ i.caregiver }} </td>
+      <td> {{i.assigned_date }} </td>
+      <td> {{i.shift_timing }}</td>
+       <td> {{i.responsibilities }}</td>
+        <td> {{ i.status }}</td>
+        <td><a href="{% url 'delcaregiverassignment' i.id %}" >Delete </a></td>
+    </tr>
+    {% endfor %}
+  </table>
+    </div>
+</div>
+</body>
+</html>

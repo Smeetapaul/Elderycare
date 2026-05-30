@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Health Registration</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% if request.session.type == 'caretaker' %} {% include 'caretaker_menu.html' %}
+    {% elif request.session.type == 'user' %} {% include 'user_menu.html' %}
+    {% endif %}
+<div class="card">
+    <h2>Health Registration</h2>
+    <form method="post" >
+        {% csrf_token %}
+        <div class="input-box"><label>Elder Name *</label><input type="text" name="t1" required></div>
+        <div class="input-box"><label>Alert Type *</label><input type="text" name="t2" required></div>
+        <div class="input-box"><label>Date *</label><input type="date" name="t3" required></div>
+        <div class="input-box"><label>Time *</label><input type="time" name="t4" required></div>
+        <div class="input-box"><label>Severity *</label>
+            <select name="t5" required>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+        <div class="input-box"><label>Description *</label><textarea name="t6" rows="3" required></textarea></div>
+        <div class="input-box"><label>Action Taken</label><textarea name="t7" rows="2" required></textarea></div>
+        <div class="input-box"><label>Status *</label>
+            <select name="t8" required>
+                <option value="Open">Open</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+        </div>
+
+        <button type="submit">Submit Details</button>
+    </form>
+</div>
+</body>
+</html>

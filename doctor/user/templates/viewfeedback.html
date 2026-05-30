@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - User Feedback Records</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% if request.session.type == 'caretaker' %} {% include 'caretaker_menu.html' %}
+    {% elif request.session.type == 'user' %} {% include 'user_menu.html' %}
+    {% endif %}
+<div class="card card-wide">
+    <h2>User Feedback Records</h2>
+    <div style="overflow-x:auto;">
+        <table >
+    <tr>
+        <td> user </td>
+       <td> elder</td>
+       <td> subject </td>
+       <td> message </td>
+        <td> rating</td>
+        <td> feedback_date </td>
+       <td> response</td>
+        <td> response_date</td>
+    </tr>
+    {% for i in userdict %}
+    <tr>
+      <td> {{ i.user }}</td>
+      <td> {{ i.elder }} </td>
+      <td> {{i.subject }} </td>
+      <td> {{i.message }}</td>
+       <td> {{i.rating }}</td>
+        <td> {{ i.feedback_date }}</td>
+      <td> {{ i.response }} </td>
+        <td> {{ i.response_date }} </td>
+        <td><a href="{% url 'delfeedback' i.id %}" >Delete </a></td>
+    </tr>
+    {% endfor %}
+  </table>
+    </div>
+</div>
+</body>
+</html>

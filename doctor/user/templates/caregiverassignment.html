@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Caregiver Assignment</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% if request.session.type == 'caretaker' %} {% include 'caretaker_menu.html' %}
+    {% elif request.session.type == 'user' %} {% include 'user_menu.html' %}
+    {% endif %}
+<div class="card">
+    <h2>Caregiver Assignment</h2>
+    <form method="post" >
+        {% csrf_token %}
+        <div class="input-box"><label>Elder Name *</label><input type="text" name="t1" required></div>
+        <div class="input-box"><label>Caregiver Name *</label><input type="text" name="t2" required></div>
+        <div class="input-box"><label>Assignment Date *</label><input type="date" name="t3" required></div>
+        <div class="input-box"><label>Shift *</label>
+            <select name="t4" required>
+                <option value="" disabled selected>Select Shift</option>
+                <option value="Morning">Morning</option>
+                <option value="Evening">Evening</option>
+                <option value="Night">Night</option>
+            </select>
+        </div>
+        <div class="input-box"><label>Notes</label><textarea name="t5" rows="3" required></textarea></div>
+        <div class="input-box"><label>Status *</label>
+            <select name="t6" required>
+                <option value="Active">Active</option>
+                <option value="Completed">Completed</option>
+            </select>
+        </div>
+
+        <button type="submit">Submit Details</button>
+    </form>
+</div>
+</body>
+</html>

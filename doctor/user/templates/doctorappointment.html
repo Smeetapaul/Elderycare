@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Doctor Appointment</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include 'user_menu.html' %}
+<div class="card">
+    <h2>Doctor Appointment</h2>
+    <form method="post" >
+        {% csrf_token %}
+        <div class="input-box"><label>Elder Name *</label><input type="text" name="t1" required></div>
+        <div class="input-box"><label>Doctor Name *</label><input type="text" name="t2" required></div>
+        <div class="input-box"><label>Specialty *</label><input type="text" name="t3" required></div>
+        <div class="input-box"><label>Appointment Date *</label><input type="date" name="t4" required></div>
+        <div class="input-box"><label>Appointment Time *</label><input type="time" name="t5" required></div>
+        <div class="input-box"><label>Location *</label><input type="text" name="t6" required></div>
+        <div class="input-box"><label>Reason</label><textarea name="t7" rows="3" required></textarea></div>
+
+        <button type="submit">Submit Details</button>
+    </form>
+</div>
+</body>
+</html>

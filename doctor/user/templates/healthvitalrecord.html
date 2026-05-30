@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Health Vital Record</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include 'user_menu.html' %}
+<div class="card">
+    <h2>Health Vital Record</h2>
+    <form method="post" >
+        {% csrf_token %}
+        <div class="input-box"><label>Elder Name *</label><input type="text" name="t1" required></div>
+        <div class="input-box"><label>Date *</label><input type="date" name="t2" required></div>
+        <div class="input-box"><label>Time *</label><input type="time" name="t3" required></div>
+        <div class="input-box"><label>Blood Pressure *</label><input type="text" name="t4" required placeholder="e.g. 120/80"></div>
+        <div class="input-box"><label>Heart Rate (bpm) *</label><input type="number" name="t5" required></div>
+        <div class="input-box"><label>Temperature (°C) *</label><input type="number" name="t6" step="0.1" required></div>
+        <div class="input-box"><label>Blood Sugar (mg/dL) *</label><input type="number" name="t7" required></div>
+        <div class="input-box"><label>Notes</label><textarea name="t8" rows="3" required></textarea></div>
+
+        <button type="submit">Submit Details</button>
+    </form>
+</div>
+</body>
+</html>

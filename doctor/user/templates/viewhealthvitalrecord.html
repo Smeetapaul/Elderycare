@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Vital Sign Records</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include 'caretaker_menu.html' %}
+<div class="card card-wide">
+    <h2>Vital Sign Records</h2>
+    <div style="overflow-x:auto;">
+        <table >
+    <tr>
+        <td> name </td>
+       <td> email</td>
+       <td> password </td>
+       <td> contact </td>
+        <td> city</td>
+        <td> address </td>
+       <td> role</td>
+    </tr>
+    {% for i in userdict %}
+    <tr>
+      <td> {{ i.elder }}</td>
+      <td> {{ i.recorded_by }} </td>
+      <td> {{i.record_date }} </td>
+      <td> {{i.blood_pressure }}</td>
+       <td> {{i.heart_rate }}</td>
+        <td> {{ i.temperature }}</td>
+      <td> {{ i.oxygen_level }} </td>
+         <td> {{i.blood_sugar }}</td>
+        <td> {{ i.weight }}</td>
+      <td> {{ i.remarks }} </td>
+        <td><a href="{% url 'delhealthvitalrecord' i.id %}" >Delete </a></td>
+    </tr>
+    {% endfor %}
+  </table>
+    </div>
+</div>
+</body>
+</html>

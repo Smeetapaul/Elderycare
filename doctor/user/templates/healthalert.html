@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Health Alert</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include 'caretaker_menu.html' %}
+<div class="card">
+    <h2>Health Alert</h2>
+    <form method="post" >
+        {% csrf_token %}
+        <div class="input-box"><label>Elder Name *</label><input type="text" name="t1" required></div>
+        <div class="input-box"><label>Alert Type *</label>
+            <select name="t2" required>
+                <option value="" disabled selected>Select Alert Type</option>
+                <option value="Fall Detection">Fall Detection</option>
+                <option value="Vitals Anomaly">Vitals Anomaly</option>
+                <option value="Emergency Button">Emergency Button</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="input-box"><label>Date *</label><input type="date" name="t3" required></div>
+        <div class="input-box"><label>Time *</label><input type="time" name="t4" required></div>
+        <div class="input-box"><label>Severity *</label>
+            <select name="t5" required>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+            </select>
+        </div>
+        <div class="input-box"><label>Description *</label><textarea name="t6" rows="3" required></textarea></div>
+        <div class="input-box"><label>Action Taken</label><textarea name="t7" rows="2" required></textarea></div>
+        <div class="input-box"><label>Status *</label>
+            <select name="t8" required>
+                <option value="Open">Open</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+        </div>
+
+        <button type="submit">Submit Details</button>
+    </form>
+</div>
+</body>
+</html>

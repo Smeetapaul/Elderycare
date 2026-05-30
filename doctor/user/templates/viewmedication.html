@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Medication Schedules</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include 'user_menu.html' %}
+<div class="card card-wide">
+    <h2>Medication Schedules</h2>
+    <div style="overflow-x:auto;">
+        <table >
+    <tr>
+        <td> elder </td>
+       <td> prescribed_by</td>
+       <td> medicine_name </td>
+       <td> dosage </td>
+        <td> frequency</td>
+        <td> start_date </td>
+       <td> end_date</td>
+        <td> instructions</td>
+        <td> status </td>
+    </tr>
+    {% for i in userdict %}
+    <tr>
+      <td> {{ i.elder }}</td>
+      <td> {{ i.prescribed_by }} </td>
+      <td> {{i.medicine_name }} </td>
+      <td> {{i.dosage }}</td>
+       <td> {{i.frequency }}</td>
+        <td> {{ i.start_date }}</td>
+      <td> {{ i.end_date }} </td>
+        <td> {{ i.instructions }}</td>
+      <td> {{ i.status }} </td>
+        <td><a href="{% url 'delmedication' i.id %}" >Delete </a></td>
+    </tr>
+    {% endfor %}
+  </table>
+    </div>
+</div>
+</body>
+</html>

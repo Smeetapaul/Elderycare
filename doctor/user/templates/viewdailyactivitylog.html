@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Daily Activity Logs</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include 'user_menu.html' %}
+<div class="card card-wide">
+    <h2>Daily Activity Logs</h2>
+    <div style="overflow-x:auto;">
+        <table >
+    <tr>
+        <td> elder </td>
+       <td> logged_by</td>
+       <td> activity_date </td>
+       <td> meal_status </td>
+        <td> exercise_done</td>
+        <td> sleep_hours </td>
+       <td> mood</td>
+        <td> notes</td>
+
+    </tr>
+    {% for i in userdict %}
+    <tr>
+      <td> {{ i.elder }}</td>
+      <td> {{ i.logged_by }} </td>
+      <td> {{i.activity_date }} </td>
+      <td> {{i.meal_status }}</td>
+       <td> {{i.exercise_done }}</td>
+        <td> {{ i.sleep_hours }}</td>
+      <td> {{ i.mood }} </td>
+        <td> {{ i.notes }}</td>
+        <td><a href="{% url 'deldailyactivitylog' i.id %}" >Delete </a></td>
+    </tr>
+    {% endfor %}
+  </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Elder Profiles</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include 'caretaker_menu.html' %}
+<div class="card card-wide">
+    <h2>Elder Profiles</h2>
+    <div style="overflow-x:auto;">
+        <table >
+    <tr>
+        <th> User </th>
+       <th> DOB</th>
+       <th> Gender </th>
+       <th> Blood Group </th>
+        <th> Height</th>
+        <th> Weight </th>
+       <th> Contact Name</th>
+       <th> Contact No</th>
+       <th> Conditions</th>
+       <th> Photo</th>
+       <th> Action</th>
+    </tr>
+    {% for i in userdict %}
+    <tr>
+      <td> {{ i.user }}</td>
+      <td> {{ i.date_of_birth }} </td>
+      <td> {{i.gender }} </td>
+      <td> {{i.blood_group }}</td>
+       <td> {{i.height }}</td>
+        <td> {{ i.weight }}</td>
+      <td> {{ i.emergency_contact_name }} </td>
+          <td> {{i.emergency_contact_number }}</td>
+       <td> {{i.medical_conditions }}</td>
+        <td>
+            {% if i.photo %}
+            <img src="{{ i.photo.url }}" alt="Photo" style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;">
+            {% else %}
+            No Photo
+            {% endif %}
+        </td>
+        <td><a href="{% url 'delelderprofile' i.id %}" style="color: #ff758c;">Delete </a></td>
+    </tr>
+    {% endfor %}
+  </table>
+    </div>
+</div>
+</body>
+</html>

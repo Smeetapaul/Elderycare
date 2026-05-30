@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Health Alert History</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include 'user_menu.html' %}
+<div class="card card-wide">
+    <h2>Health Alert History</h2>
+    <div style="overflow-x:auto;">
+        <table >
+    <tr>
+        <td> elder </td>
+       <td> alert_type</td>
+       <td> alert_date </td>
+       <td> alert_time </td>
+        <td> severity</td>
+        <td> description </td>
+       <td> action_taken</td>
+        <td> resolved_status</td>
+
+    </tr>
+    {% for i in userdict %}
+    <tr>
+      <td> {{ i.elder }}</td>
+      <td> {{ i.alert_type }} </td>
+      <td> {{i.alert_date }} </td>
+      <td> {{i.alert_time }}</td>
+       <td> {{i.severity }}</td>
+        <td> {{ i.description }}</td>
+      <td> {{ i.action_taken }} </td>
+        <td> {{ i.resolved_status }} </td>
+
+        <td><a href="{% url 'delhealthalert' i.id %}" >Delete </a></td>
+    </tr>
+    {% endfor %}
+  </table>
+    </div>
+</div>
+</body>
+</html>

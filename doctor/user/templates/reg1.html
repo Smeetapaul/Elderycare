@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareNest — Register</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --teal: #0d7377;
+            --teal-light: #14a085;
+            --teal-pale: #e6f4f4;
+            --gold: #c8963e;
+            --gold-light: #e6b86a;
+            --cream: #faf8f5;
+            --ink: #1a2535;
+            --ink-soft: #4a5568;
+            --border: rgba(13, 115, 119, 0.18);
+            --white: #ffffff;
+            --error: #c0392b;
+            --radius: 14px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--cream);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ── SVG medical background ── */
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-canvas svg {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            height: 68px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-brand .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--teal), var(--teal-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-brand .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: #fff;
+        }
+
+        .nav-brand span {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            color: var(--ink);
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink-soft);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        .nav-cta {
+            background: var(--teal) !important;
+            color: #fff !important;
+            padding: 8px 20px !important;
+            border-radius: 8px !important;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--teal-light) !important;
+        }
+
+        /* ── MAIN LAYOUT ── */
+        main {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 106px 24px 60px;
+        }
+
+        .register-wrapper {
+            display: flex;
+            gap: 0;
+            width: 100%;
+            max-width: 920px;
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(13, 115, 119, 0.12), 0 4px 16px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border);
+        }
+
+        /* ── LEFT PANEL ── */
+        .reg-panel-left {
+            width: 300px;
+            flex-shrink: 0;
+            background: linear-gradient(160deg, var(--teal) 0%, #0b5c60 100%);
+            padding: 52px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reg-panel-left::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .reg-panel-left::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -60px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .panel-brand {
+            position: relative;
+            z-index: 1;
+        }
+
+        .panel-brand .brand-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .panel-brand .brand-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: #fff;
+        }
+
+        .panel-brand h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 28px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .panel-brand p {
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 300;
+        }
+
+        .panel-features {
+            position: relative;
+            z-index: 1;
+        }
+
+        .panel-features .feat {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .feat-dot {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            font-size: 13px;
+        }
+
+        .feat-text strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+
+        .feat-text span {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+        }
+
+        .panel-seal {
+            position: relative;
+            z-index: 1;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.6;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* ── RIGHT PANEL (FORM) ── */
+        .reg-panel-right {
+            flex: 1;
+            padding: 48px 44px;
+            overflow-y: auto;
+        }
+
+        .form-header {
+            margin-bottom: 32px;
+        }
+
+        .form-header .step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            background: var(--teal-pale);
+            border-radius: 100px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--teal);
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .form-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 26px;
+            color: var(--ink);
+            letter-spacing: -0.4px;
+            margin-bottom: 6px;
+        }
+
+        .form-header p {
+            font-size: 13.5px;
+            color: var(--ink-soft);
+            font-weight: 300;
+        }
+
+        /* ── FORM FIELDS ── */
+        .form-section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 12px;
+            margin-top: 24px;
+        }
+
+        .form-section-label:first-of-type {
+            margin-top: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+            position: relative;
+        }
+
+        .grid-2 .field {
+            margin-bottom: 0;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink-soft);
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
+        }
+
+        .field label span.req {
+            color: var(--teal);
+            margin-left: 2px;
+        }
+
+        .field-inner {
+            position: relative;
+        }
+
+        .field-inner .icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aab8c2;
+            pointer-events: none;
+            font-size: 15px;
+            line-height: 1;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 11px 14px 11px 40px;
+            border: 1.5px solid #dde3ea;
+            border-radius: var(--radius);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: var(--ink);
+            background: #fff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .field input::placeholder {
+            color: #b0bec5;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(13, 115, 119, 0.08);
+        }
+
+        .field select.empty {
+            color: #b0bec5;
+        }
+
+        .field select option {
+            color: var(--ink);
+        }
+
+        /* select caret */
+        .field-inner::after {
+            content: '▾';
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aab8c2;
+            pointer-events: none;
+            font-size: 12px;
+        }
+
+        .field:not(.has-select) .field-inner::after {
+            display: none;
+        }
+
+        /* ── SUBMIT ── */
+        .submit-row {
+            margin-top: 28px;
+        }
+
+        .btn-primary {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(13, 115, 119, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .form-footer {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+
+        .form-footer a {
+            color: var(--teal);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #eef0f3;
+            margin: 22px 0;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 720px) {
+            .register-wrapper {
+                flex-direction: column;
+            }
+
+            .reg-panel-left {
+                width: 100%;
+                padding: 36px 28px;
+            }
+
+            .panel-features {
+                display: none;
+            }
+
+            .reg-panel-right {
+                padding: 32px 24px;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SVG Background -->
+    <div class="bg-canvas">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e9f5f5" />
+                    <stop offset="100%" stop-color="#f7f3ee" />
+                </linearGradient>
+            </defs>
+            <rect width="1440" height="900" fill="url(#bgGrad)" />
+            <!-- subtle grid lines -->
+            <g stroke="rgba(13,115,119,0.06)" stroke-width="1">
+                <line x1="0" y1="150" x2="1440" y2="150" />
+                <line x1="0" y1="300" x2="1440" y2="300" />
+                <line x1="0" y1="450" x2="1440" y2="450" />
+                <line x1="0" y1="600" x2="1440" y2="600" />
+                <line x1="0" y1="750" x2="1440" y2="750" />
+                <line x1="240" y1="0" x2="240" y2="900" />
+                <line x1="480" y1="0" x2="480" y2="900" />
+                <line x1="720" y1="0" x2="720" y2="900" />
+                <line x1="960" y1="0" x2="960" y2="900" />
+                <line x1="1200" y1="0" x2="1200" y2="900" />
+            </g>
+            <!-- ECG / heartbeat line -->
+            <polyline
+                points="0,580 120,580 160,580 180,500 210,660 240,540 270,580 400,580 440,580 460,520 490,640 520,560 550,580 700,580 1440,580"
+                fill="none" stroke="rgba(13,115,119,0.10)" stroke-width="2.5" />
+            <!-- Decorative circles -->
+            <circle cx="1320" cy="120" r="180" fill="none" stroke="rgba(13,115,119,0.07)" stroke-width="1.5" />
+            <circle cx="1320" cy="120" r="120" fill="none" stroke="rgba(13,115,119,0.05)" stroke-width="1" />
+            <circle cx="80" cy="780" r="150" fill="none" stroke="rgba(200,150,62,0.08)" stroke-width="1.5" />
+            <!-- Plus/cross icons -->
+            <g fill="rgba(13,115,119,0.08)">
+                <rect x="1060" y="200" width="4" height="20" rx="2" />
+                <rect x="1054" y="206" width="16" height="4" rx="2" />
+                <rect x="280" y="120" width="4" height="20" rx="2" />
+                <rect x="274" y="126" width="16" height="4" rx="2" />
+                <rect x="1350" y="400" width="4" height="20" rx="2" />
+                <rect x="1344" y="406" width="16" height="4" rx="2" />
+                <rect x="100" y="380" width="4" height="20" rx="2" />
+                <rect x="94" y="386" width="16" height="4" rx="2" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a class="nav-brand" href="#">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+                </svg>
+            </div>
+            <span>CareNest</span>
+        </a>
+        <div class="nav-links">
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+            <a href="{% url 'logcheck' %}" class="nav-cta">Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Main -->
+    <main>
+        <div class="register-wrapper">
+
+            <!-- Left panel -->
+            <div class="reg-panel-left">
+                <div class="panel-brand">
+                    <div class="brand-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+                        </svg>
+                    </div>
+                    <h1>Compassionate<br>Care Starts Here</h1>
+                    <p>Join the CareNest platform to connect with patients, manage care journeys, and deliver
+                        exceptional outcomes.</p>
+                </div>
+                <div class="panel-features">
+                    <div class="feat">
+                        <div class="feat-dot">🔐</div>
+                        <div class="feat-text">
+                            <strong>Secure & Private</strong>
+                            <span>End-to-end data protection</span>
+                        </div>
+                    </div>
+                    <div class="feat">
+                        <div class="feat-dot">📋</div>
+                        <div class="feat-text">
+                            <strong>Care Management</strong>
+                            <span>Streamlined patient records</span>
+                        </div>
+                    </div>
+                    <div class="feat">
+                        <div class="feat-dot">🏥</div>
+                        <div class="feat-text">
+                            <strong>Multi-role Access</strong>
+                            <span>Caretaker & admin dashboards</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-seal">
+                    © 2025 CareNest Healthcare Platform<br>
+                    All data is encrypted and compliant with healthcare data standards.
+                </div>
+            </div>
+
+            <!-- Right panel -->
+            <div class="reg-panel-right">
+                <div class="form-header">
+                    <div class="step-badge">✦ New Account</div>
+                    <h2>Create Your Account</h2>
+                    <p>Fill in your details below to get started with CareNest.</p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="form-section-label">Personal Information</div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Full Name <span class="req">*</span></label>
+                            <div class="field-inner">
+                                <span class="icon">👤</span>
+                                <input type="text" name="name" placeholder="Jane Doe" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Email Address <span class="req">*</span></label>
+                            <div class="field-inner">
+                                <span class="icon">✉</span>
+                                <input type="email" name="email" placeholder="jane@example.com" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Password <span class="req">*</span></label>
+                        <div class="field-inner">
+                            <span class="icon">🔒</span>
+                            <input type="password" name="password" placeholder="Minimum 6 characters" required
+                                minlength="6">
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+                    <div class="form-section-label">Contact & Location</div>
+
+                    <div class="field">
+                        <label>Contact Number <span class="req">*</span></label>
+                        <div class="field-inner">
+                            <span class="icon">📞</span>
+                            <input type="tel" name="contact" placeholder="10-digit mobile number" required
+                                pattern="[0-9]{10}">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>City <span class="req">*</span></label>
+                            <div class="field-inner">
+                                <span class="icon">🏙️</span>
+                                <input type="text" name="city" placeholder="City" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Address <span class="req">*</span></label>
+                            <div class="field-inner">
+                                <span class="icon">📍</span>
+                                <input type="text" name="address" placeholder="Street / Area" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+                    <div class="form-section-label">Role</div>
+
+                    <div class="field has-select">
+                        <label>Account Role <span class="req">*</span></label>
+                        <div class="field-inner">
+                            <span class="icon">🩺</span>
+                            <select name="role" class="empty" required
+                                onchange="this.classList.toggle('empty', this.value === '')">
+                                <option value="" disabled selected>Select your role</option>
+                                <option value="caretaker">Caretaker</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="submit-row">
+                        <button class="btn-primary" type="submit">Create Account →</button>
+                    </div>
+                </form>
+
+                <div class="form-footer">
+                    Already registered? <a href="{% url 'logcheck' %}">Sign in to your account</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Medication Reminder</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include 'caretaker_menu.html' %}
+<div class="card">
+    <h2>Medication Reminder</h2>
+    <form method="post" >
+        {% csrf_token %}
+        <div class="input-box"><label>Elder Name *</label><input type="text" name="t1" required></div>
+        <div class="input-box"><label>Medicine Name *</label><input type="text" name="t2" required></div>
+        <div class="input-box"><label>Scheduled Date *</label><input type="date" name="t3" required></div>
+        <div class="input-box"><label>Scheduled Time *</label><input type="time" name="t4" required></div>
+        <div class="input-box"><label>Status *</label>
+            <select name="t5" required>
+                <option value="Pending">Pending</option>
+                <option value="Taken">Taken</option>
+                <option value="Missed">Missed</option>
+            </select>
+        </div>
+
+        <button type="submit">Submit Details</button>
+    </form>
+</div>
+</body>
+</html>

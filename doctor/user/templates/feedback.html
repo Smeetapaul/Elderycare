@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Feedback</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% if request.session.type == 'caretaker' %} {% include 'caretaker_menu.html' %}
+    {% elif request.session.type == 'user' %} {% include 'user_menu.html' %}
+    {% endif %}
+<div class="card">
+    <h2>Feedback</h2>
+    <form method="post" >
+        {% csrf_token %}
+        <div class="input-box"><label>User *</label><input type="text" name="t1" required></div>
+        <div class="input-box"><label>Feedback *</label><textarea name="t2" rows="4" required placeholder="Tell us about your experience..."></textarea></div>
+        <div class="input-box"><label>Rating (1-5) *</label>
+            <select name="t3" required>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+            </select>
+        </div>
+        <div class="input-box"><label>Date *</label><input type="date" name="t4" required></div>
+
+        <button type="submit">Submit Details</button>
+    </form>
+</div>
+</body>
+</html>

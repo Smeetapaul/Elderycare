@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+    --teal: #0d7377;
+    --teal-light: #14a085;
+    --teal-pale: #e6f4f4;
+    --gold: #c8963e;
+    --gold-light: #e6b86a;
+    --cream: #faf8f5;
+    --ink: #1a2535;
+    --ink-soft: #4a5568;
+    --border: rgba(13, 115, 119, 0.18);
+    --white: #ffffff;
+    --error: #c0392b;
+    --radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 24px 60px;
+    background-color: var(--cream);
+    background-image: url('data:image/svg+xml;utf8,%3Csvg%20viewBox%3D%220%200%201440%20900%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22bgGrad%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e9f5f5%22%20/%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f7f3ee%22%20/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%221440%22%20height%3D%22900%22%20fill%3D%22url%28%23bgGrad%29%22%20/%3E%0A%20%20%20%20%3C%21--%20subtle%20grid%20lines%20--%3E%0A%20%20%20%20%3Cg%20stroke%3D%22rgba%2813%2C115%2C119%2C0.06%29%22%20stroke-width%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22150%22%20x2%3D%221440%22%20y2%3D%22150%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22300%22%20x2%3D%221440%22%20y2%3D%22300%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22450%22%20x2%3D%221440%22%20y2%3D%22450%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22600%22%20x2%3D%221440%22%20y2%3D%22600%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22750%22%20x2%3D%221440%22%20y2%3D%22750%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%22240%22%20y1%3D%220%22%20x2%3D%22240%22%20y2%3D%22900%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%22480%22%20y1%3D%220%22%20x2%3D%22480%22%20y2%3D%22900%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%22720%22%20y1%3D%220%22%20x2%3D%22720%22%20y2%3D%22900%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%22960%22%20y1%3D%220%22%20x2%3D%22960%22%20y2%3D%22900%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%221200%22%20y1%3D%220%22%20x2%3D%221200%22%20y2%3D%22900%22%20/%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C%21--%20ECG%20/%20heartbeat%20line%20--%3E%0A%20%20%20%20%3Cpolyline%0A%20%20%20%20%20%20%20%20points%3D%220%2C580%20120%2C580%20160%2C580%20180%2C500%20210%2C660%20240%2C540%20270%2C580%20400%2C580%20440%2C580%20460%2C520%20490%2C640%20520%2C560%20550%2C580%20700%2C580%201440%2C580%22%0A%20%20%20%20%20%20%20%20fill%3D%22none%22%20stroke%3D%22rgba%2813%2C115%2C119%2C0.10%29%22%20stroke-width%3D%222.5%22%20/%3E%0A%20%20%20%20%3C%21--%20Decorative%20circles%20--%3E%0A%20%20%20%20%3Ccircle%20cx%3D%221320%22%20cy%3D%22120%22%20r%3D%22180%22%20fill%3D%22none%22%20stroke%3D%22rgba%2813%2C115%2C119%2C0.07%29%22%20stroke-width%3D%221.5%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%221320%22%20cy%3D%22120%22%20r%3D%22120%22%20fill%3D%22none%22%20stroke%3D%22rgba%2813%2C115%2C119%2C0.05%29%22%20stroke-width%3D%221%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%22780%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22rgba%28200%2C150%2C62%2C0.08%29%22%20stroke-width%3D%221.5%22%20/%3E%0A%20%20%20%20%3C%21--%20Plus/cross%20icons%20--%3E%0A%20%20%20%20%3Cg%20fill%3D%22rgba%2813%2C115%2C119%2C0.08%29%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%221060%22%20y%3D%22200%22%20width%3D%224%22%20height%3D%2220%22%20rx%3D%222%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%221054%22%20y%3D%22206%22%20width%3D%2216%22%20height%3D%224%22%20rx%3D%222%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22280%22%20y%3D%22120%22%20width%3D%224%22%20height%3D%2220%22%20rx%3D%222%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22274%22%20y%3D%22126%22%20width%3D%2216%22%20height%3D%224%22%20rx%3D%222%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%221350%22%20y%3D%22400%22%20width%3D%224%22%20height%3D%2220%22%20rx%3D%222%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%221344%22%20y%3D%22406%22%20width%3D%2216%22%20height%3D%224%22%20rx%3D%222%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22100%22%20y%3D%22380%22%20width%3D%224%22%20height%3D%2220%22%20rx%3D%222%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2294%22%20y%3D%22386%22%20width%3D%2216%22%20height%3D%224%22%20rx%3D%222%22%20/%3E%0A%20%20%20%20%3C/g%3E%0A%3C/svg%3E');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Cards (matches .reg-panel-right styling from reg1.html) */
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    padding: 48px 44px;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(13, 115, 119, 0.12), 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--border);
+    text-align: left;
+    z-index: 1;
+    color: var(--ink);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-wide {
+    max-width: 1100px;
+}
+
+h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--ink);
+    letter-spacing: -0.4px;
+    margin-bottom: 24px;
+}
+
+/* Input elements */
+.input-box {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.input-box label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+}
+
+.input-box input,
+.input-box select,
+.input-box textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #dde3ea;
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.input-box input::placeholder,
+.input-box textarea::placeholder {
+    color: #b0bec5;
+}
+
+.input-box input:focus,
+.input-box select:focus,
+.input-box textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(13, 115, 119, 0.08);
+}
+
+/* Buttons */
+button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.2px;
+    margin-top: 24px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(13, 115, 119, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #dde3ea;
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+th {
+    background: var(--teal-pale);
+    color: var(--teal);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover {
+    background: #fdfdfd;
+}
+
+td a {
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+td a:hover {
+    color: var(--teal-light);
+    text-decoration: underline;
+}
+
+/* Links and Extras */
+a {
+    color: var(--teal);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsiveness Enhancements */
+@media (max-width: 768px) {
+    body {
+        padding: 100px 16px 30px !important;
+    }
+    .card {
+        padding: 32px 24px !important;
+        border-radius: 20px !important;
+    }
+    .card-wide {
+        padding: 24px 16px !important;
+    }
+    h2 {
+        font-size: 22px !important;
+        margin-bottom: 16px !important;
+    }
+    table {
+        display: block !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+    }
+}

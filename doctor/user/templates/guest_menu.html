@@ -1,0 +1,87 @@
+<!-- guest_menu.html -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nav-bg: rgba(15, 15, 25, 0.85);
+    --nav-border: rgba(255, 255, 255, 0.1);
+    --accent: #ff758c;
+  }
+
+  .glass-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 30px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--nav-border);
+    border-radius: 20px;
+    z-index: 10000;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-nav .logo {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .glass-nav .logo span { color: var(--accent); }
+
+  .glass-nav .nav-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .nav-item {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-item:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-accent {
+    background: var(--accent) !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 15px rgba(255, 117, 140, 0.3);
+  }
+
+  .btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 117, 140, 0.5);
+    background: #ff8fa3 !important;
+  }
+
+  body { padding-top: 120px !important; }
+</style>
+
+<nav class="glass-nav">
+  <a href="{% url 'showindex' %}" class="logo">🌿 Care<span>Nest</span></a>
+  <div class="nav-links">
+    <a href="{% url 'showindex' %}" class="nav-item">Home</a>
+    <a href="{% url 'insertuserregistration' %}" class="nav-item">Register</a>
+    <a href="{% url 'logcheck' %}" class="nav-item btn-accent">Login</a>
+  </div>
+</nav>

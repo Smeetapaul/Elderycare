@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - Elder Profile Setup</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include 'user_menu.html' %}
+<div class="card">
+    <h2>Elder Profile Setup</h2>
+    {% if msg %}
+    <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-bottom: 20px; color: #ff7eb3; font-weight: 500;">
+        {{ msg }}
+    </div>
+    {% endif %}
+    <form method="post" enctype='multipart/form-data'>
+        {% csrf_token %}
+        <div class="input-box"><label>User *</label><input type="text" name="t1" required></div>
+        <div class="input-box"><label>DOB *</label><input type="date" name="t2" required></div>
+        <div class="input-box"><label>Gender *</label>
+            <select name="t3" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="input-box"><label>Blood Group *</label><input type="text" name="t4" required placeholder="e.g. A+"></div>
+        <div class="input-box"><label>Height (cm) *</label><input type="number" name="t5" required step="0.1"></div>
+        <div class="input-box"><label>Weight (kg) *</label><input type="number" name="t6" required step="0.1"></div>
+        <div class="input-box"><label>Emergency Contact Name *</label><input type="text" name="t7" required></div>
+        <div class="input-box"><label>Emergency Contact Number *</label><input type="tel" name="t8" required pattern="[0-9]{10}"></div>
+        <div class="input-box"><label>Medical Conditions</label><textarea name="t9" rows="3" required></textarea></div>
+        <div class="input-box"><label>Photo *</label><input type="file" name="t10" required accept="image/*" capture="environment"></div>
+
+        <button type="submit">Submit Details</button>
+    </form>
+</div>
+</body>
+</html>

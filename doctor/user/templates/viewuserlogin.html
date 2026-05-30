@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareNest - User Login History</title>
+    
+
+
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% if request.session.type == 'caretaker' %} {% include 'caretaker_menu.html' %}
+    {% elif request.session.type == 'user' %} {% include 'user_menu.html' %}
+    {% endif %}
+
+<div class="card card-wide">
+    <h2>User Login History</h2>
+    <div style="overflow-x:auto;">
+        <table >
+    <tr>
+        <td> username </td>
+       <td> password</td>
+       <td> type </td>
+    </tr>
+    {% for i in userdict %}
+    <tr>
+      <td> {{ i.username }}</td>
+      <td> {{ i.password }} </td>
+      <td> {{i.type }} </td>
+
+        <td><a href="{% url 'deluserlogin' i.id %}" >Delete </a></td>
+    </tr>
+    {% endfor %}
+  </table>
+    </div>
+</div>
+</body>
+</html>

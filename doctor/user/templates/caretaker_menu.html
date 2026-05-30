@@ -1,0 +1,196 @@
+<!-- caretaker_menu.html -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nav-bg: rgba(15, 15, 25, 0.85);
+    --nav-border: rgba(255, 255, 255, 0.1);
+    --accent: #ff758c;
+  }
+
+  .glass-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 30px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--nav-border);
+    border-radius: 20px;
+    z-index: 10000;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-nav .logo {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .glass-nav .logo span {
+    color: var(--accent);
+  }
+
+  .glass-nav .nav-links {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .dropdown {
+    position: relative;
+  }
+
+  .dropbtn {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 13px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    display: flex;
+    align-items: center;
+  }
+
+  .dropbtn::after {
+    content: '▾';
+    margin-left: 8px;
+    font-size: 10px;
+    transition: transform 0.3s ease;
+  }
+
+  .dropbtn:hover,
+  .dropdown.active .dropbtn {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .dropdown.active .dropbtn::after {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 20, 30, 0.98);
+    backdrop-filter: blur(25px);
+    min-width: 220px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+    border-radius: 18px;
+    border: 1px solid var(--nav-border);
+    overflow: hidden;
+    padding: 8px;
+  }
+
+  .dropdown.active .dropdown-content {
+    display: block;
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  }
+
+  .dropdown-content a {
+    color: rgba(255, 255, 255, 0.7);
+    padding: 12px 18px;
+    text-decoration: none;
+    display: block;
+    font-size: 13px;
+    border-radius: 10px;
+    transition: 0.2s;
+  }
+
+  .dropdown-content a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--accent);
+    padding-left: 22px;
+  }
+
+  .nav-item {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 13px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-item:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  body {
+    padding-top: 120px !important;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin: 6px 0;
+  }
+</style>
+
+<nav class="glass-nav">
+  <a href="{% url 'logcheck' %}" class="logo">🌿 Care<span>Nest</span> </a>
+  <div class="nav-links">
+    <a href="{% url 'showcaretakerdashboard' %}" class="nav-item">Home</a>
+    <a href="{% url 'showelderprofile' %}" class="nav-item">View Elder Profile</a>
+    <a href="{% url 'showhealthvitalrecord' %}" class="nav-item">View Health Record</a>
+    <a href="{% url 'insertmedication' %}" class="nav-item">Add Medication Info</a>
+    <a href="{% url 'insertmedicationreminder' %}" class="nav-item">Add Medication Reminder</a>
+    <a href="{% url 'showdoctorappointment' %}" class="nav-item">View Doctor Appointment</a>
+    <a href="{% url 'inserthealthalert' %}" class="nav-item">Health Alert</a>
+    <a href="{% url 'insertdailyactivitylog' %}" class="nav-item">Activity</a>
+    <a href="{% url 'insertemergencycontact' %}" class="nav-item">Emergency Contact</a>
+
+    <a href="{% url 'logout' %}" class="nav-item" style="color: var(--accent);">Logout</a>
+  </div>
+</nav>
+
+<script>
+  function toggleDropdown(btn) {
+    const dropdown = btn.parentElement;
+    const isActive = dropdown.classList.contains('active');
+    document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+    if (!isActive) dropdown.classList.add('active');
+  }
+
+  window.onclick = function (event) {
+    if (!event.target.matches('.dropbtn')) {
+      document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+    }
+  }
+</script>

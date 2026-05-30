@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CareNest Register</title>
+
+  
+
+  
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+  {% include 'guest_menu.html' %}
+
+
+
+  <div class="card">
+    <h2>❤️ CareNest</h2>
+    <p>Create Your Compassionate Care Account</p>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <!-- Name + Email side by side -->
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="input-box">
+          <span>👤</span>
+          <input type="text" name="name" placeholder="Full Name *" required>
+        </div>
+        <div class="input-box">
+          <span>📧</span>
+          <input type="email" name="email" placeholder="Email *" required>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="input-box">
+        <span>🔒</span>
+        <input type="password" name="password" placeholder="Password *" required minlength="6">
+      </div>
+
+      <!-- Contact -->
+      <div class="input-box">
+        <span>📞</span>
+        <input type="tel" name="contact" placeholder="Contact Number *" required pattern="[0-9]{10}">
+      </div>
+
+      <!-- City + Address side by side -->
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="input-box">
+          <span>🏙️</span>
+          <input type="text" name="city" placeholder="City" required>
+        </div>
+        <div class="input-box">
+          <span>📍</span>
+          <input type="text" name="address" placeholder="Address" required>
+        </div>
+      </div>
+
+      <!-- Role -->
+      <div class="input-box">
+        <span>🩺</span>
+        <select name="role" class="empty" required onchange="this.classList.toggle('empty', this.value === '')">
+          <option value="" disabled selected>Select Role</option>
+          <option value="caretaker">Caretaker</option>
+          <option value="user">User (Elderly)</option>
+        </select>
+      </div>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <div class="extra">
+      Already have an account? <a href="{% url 'logcheck' %}">Sign In</a>
+    </div>
+  </div>
+
+
+{% if alert_msg %}
+<script>alert("{{ alert_msg }}");</script>
+{% endif %}
+</body>
+
+</html>
